@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keep secrets local)
+.env
+backend/.env
+frontend/.env
+
+# Build outputs
+frontend/dist/
+dist/
+
+# Local MongoDB data & uploads
+backend/.mongodb-data/
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Archives & logs
+*.zip
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
