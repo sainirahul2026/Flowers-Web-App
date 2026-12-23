@@ -1,9 +1,14 @@
+
 import React, { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+
 import Header from './components/Header';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import { AdminRoute, ProtectedRoute } from './components/ProtectedRoute';
+
+import AuthModal from './components/AuthModal';
+import { useAuth } from './context/AuthContext';
 
 import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
@@ -22,6 +27,7 @@ import AdminProducts from './pages/admin/AdminProducts';
 import AdminCategories from './pages/admin/AdminCategories';
 import AdminOrders from './pages/admin/AdminOrders';
 import AdminCustomers from './pages/admin/AdminCustomers';
+
 import {
   AdminBanners,
   AdminCoupons,
@@ -31,9 +37,11 @@ import {
 
 const ScrollToTop = () => {
   const { pathname, search } = useLocation();
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [pathname, search]);
+
   return null;
 };
 
@@ -47,9 +55,12 @@ const StorefrontLayout = ({ children }) => (
 );
 
 const App = () => {
+  const { isAuthenticated, loading } = useAuth();
+
   return (
     <>
       <ScrollToTop />
+
       <Routes>
         {/* Customer Storefront Routes */}
         <Route
@@ -60,6 +71,7 @@ const App = () => {
             </StorefrontLayout>
           }
         />
+
         <Route
           path="/shop"
           element={
@@ -68,6 +80,7 @@ const App = () => {
             </StorefrontLayout>
           }
         />
+
         <Route
           path="/product/:slug"
           element={
@@ -76,6 +89,7 @@ const App = () => {
             </StorefrontLayout>
           }
         />
+
         <Route
           path="/customize"
           element={
@@ -84,6 +98,7 @@ const App = () => {
             </StorefrontLayout>
           }
         />
+
         <Route
           path="/cart"
           element={
@@ -92,6 +107,7 @@ const App = () => {
             </StorefrontLayout>
           }
         />
+
         <Route
           path="/wishlist"
           element={
@@ -100,6 +116,7 @@ const App = () => {
             </StorefrontLayout>
           }
         />
+
         <Route
           path="/login"
           element={
@@ -108,6 +125,7 @@ const App = () => {
             </StorefrontLayout>
           }
         />
+
         <Route
           path="/register"
           element={
@@ -128,6 +146,7 @@ const App = () => {
             </StorefrontLayout>
           }
         />
+
         <Route
           path="/orders"
           element={
@@ -138,6 +157,7 @@ const App = () => {
             </StorefrontLayout>
           }
         />
+
         <Route
           path="/orders/:id"
           element={
@@ -148,6 +168,7 @@ const App = () => {
             </StorefrontLayout>
           }
         />
+
         <Route
           path="/account"
           element={
@@ -180,6 +201,9 @@ const App = () => {
           <Route path="custom-orders" element={<AdminCustomOrders />} />
         </Route>
       </Routes>
+
+      {/* Login / Signup Popup */}
+      {!loading && !isAuthenticated && <AuthModal />}
     </>
   );
 };
